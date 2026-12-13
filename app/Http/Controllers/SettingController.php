@@ -40,9 +40,6 @@ class SettingController extends Controller
         }
 
         $isPrimaryDevice = (! empty($primaryDeviceId) && ! empty($deviceId) && $deviceId === $primaryDeviceId);
-        if (empty($primaryDeviceId)) {
-            $isPrimaryDevice = true;
-        }
         $settingsHidden = $singleDeviceLocked && ! $isPrimaryDevice;
 
         $abaPayLink = Setting::get('aba_pay_link', '');
@@ -227,7 +224,7 @@ class SettingController extends Controller
         $primaryDeviceId = Setting::get('primary_device_id', '');
         $singleDeviceLocked = (bool) Setting::get('single_device_settings_only', true);
 
-        if ($singleDeviceLocked && ! empty($primaryDeviceId) && ! empty($deviceId) && $deviceId !== $primaryDeviceId) {
+        if ($singleDeviceLocked && ! empty($primaryDeviceId) && $deviceId !== $primaryDeviceId) {
             return response()->json([
                 'success' => false,
                 'message' => 'Security Error: Settings are locked. Only your primary authorized device can view and modify platform settings.',

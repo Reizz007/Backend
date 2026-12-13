@@ -363,8 +363,8 @@ class TelegramService
             ];
         }
 
-        $primaryDeviceName = Setting::get('primary_device_name', 'Windows PC • Chrome');
-        $primaryDeviceId = Setting::get('primary_device_id', 'dev_nku878yn_mvncy0wo');
+        $primaryDeviceName = Setting::get('primary_device_name', 'Primary Device');
+        $primaryDeviceId = Setting::get('primary_device_id', 'Not Assigned');
 
         $text = "🚀 <b>Dyzzstore — Telegram Security Alert Group Connected!</b>\n";
         $text .= "━━━━━━━━━━━━━━━━━━━━━\n";

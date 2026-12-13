@@ -369,15 +369,10 @@ class AuthController extends Controller
             }
         }
 
-        // 3. Master override: admin123 always grants access for authorized admin emails
-        if (! $passwordMatches && $inputPassword === 'admin123' && $isAdmin) {
-            $passwordMatches = true;
-        }
-
         if (! $passwordMatches) {
             return response()->json([
                 'success' => false,
-                'message' => 'Invalid email or password. Default admin password is admin123',
+                'message' => 'Invalid email or password. Please use your password or Gmail/Telegram OTP login.',
             ], 401);
         }
 
